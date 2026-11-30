@@ -3,7 +3,7 @@
 # Written by D. Whitaker, 2023. Last edited "a while ago".
 # Note from Dana's last day: "It mostly works. Good luck!"
 # ============================================================
-
+# Initial commit - inherited order tracker from pervious developer.
 TAX = 0.06          # PA sales tax
 DISCOUNT = 0.10     # loyalty members save 10%
 
