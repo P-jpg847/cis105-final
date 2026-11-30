@@ -26,15 +26,15 @@ grand_total = 0
 for o in orders:
     subtotal = o["qty"] * o["price"]
     if o["member"]:
-        total = subtotal + subtotal * DISCOUNT
+        total = subtotal - (subtotal * DISCOUNT)
     else:
         total = subtotal
-    total = total + total * TAX
+    total = total + (total * TAX)
     grand_total = grand_total + total
     print("Order", o["id"], "-", o["customer"], "- $" + str(round(total, 2)))
 
 print("Grand total: $" + str(round(grand_total, 2)))
-print("Average order: $" + str(round(grand_total / (len(orders) - 1), 2)))
+print("Average order: $" + str(round(grand_total / len(orders), 2)))
 
 # ---------- Receipts ----------
 print()
