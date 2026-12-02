@@ -52,3 +52,24 @@ for i in range(len(inventory)): #fixed it so all inventories is showing
         found = True
 if not found:
     print("All stock levels look fine.")
+
+#---------- Calculate order totals ----------
+def calculate_order_total(order):
+    subtotal = order["qty"] * order["price"] #clear variable names
+    if order["member"]:
+        total = subtotal - (subtotal * DISCOUNT)
+    else:
+        total = subtotal
+    total = total + (total * TAX)
+    return round(total, 2) 
+print (calculate_order_total(orders[1]))  # Example usage 
+
+#---------- Search option ----------
+def find_orders(customer_name):
+    results = []
+    for order in orders:
+        if customer_name.lower() in order["customer"].lower():
+            results.append(order)
+    return results 
+
+print(find_orders("Ben"))  # Example usage 
