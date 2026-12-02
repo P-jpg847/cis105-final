@@ -21,20 +21,19 @@ inventory = [
     {"item": "French Press",       "stock": 3,  "reorder_at": 5},
 ]
 
-# ---------- Daily totals ----------
-grand_total = 0
-for o in orders:
-    subtotal = o["qty"] * o["price"]
-    if o["member"]:
-        total = subtotal - (subtotal * DISCOUNT) #fixed members payment
+# ---------- Refactored daily totals ----------
+print()
+print("--- Daily Total ---")
+def calculate_order_total(order):
+    subtotal = order["qty"] * order["price"]
+    if order["member"]:
+        total = subtotal - (subtotal * DISCOUNT)
     else:
         total = subtotal
     total = total + (total * TAX)
-    grand_total = grand_total + total
-    print("Order", o["id"], "-", o["customer"], "- $" + str(round(total, 2)))
-
-print("Grand total: $" + str(round(grand_total, 2)))
-print("Average order: $" + str(round(grand_total / len(orders), 2))) #fixed average order 
+    return round(total, 2) 
+user_order = orders[1]  # Example usage
+print("Order ID:", user_order["id"], "Total:", calculate_order_total(user_order))
 
 # ---------- Receipts ----------
 print()
@@ -53,18 +52,9 @@ for i in range(len(inventory)): #fixed it so all inventories is showing
 if not found:
     print("All stock levels look fine.")
 
-#---------- Calculate order totals ----------
-def calculate_order_total(order):
-    subtotal = order["qty"] * order["price"] #clear variable names
-    if order["member"]:
-        total = subtotal - (subtotal * DISCOUNT)
-    else:
-        total = subtotal
-    total = total + (total * TAX)
-    return round(total, 2) 
-print (calculate_order_total(orders[1]))  # Example usage 
-
 #---------- Search option ----------
+print()
+print("--- Search Orders ---")
 def find_orders(customer_name):
     results = []
     for order in orders:
