@@ -16,5 +16,6 @@ Fix - Remove the "-1" in the loop that misses the item that needs reordering
 
 What I Changed 
 
-I added a function to calculate the totals of the order with clear variable names than Dana's.
-I also added a search option that when a customer name is typed in, it shows the customer orders.
+I refactored the repeated calculations into a function, removed the average and grand total code, and replaced it with a function that calculated one order minimum. To change what order is shown, you will need to change the index in the user_order line. 
+
+I also added a search option that when a customer name is typed in, it shows what order the customer has.
