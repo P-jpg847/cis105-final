@@ -61,5 +61,5 @@ def find_orders(customer_name):
         if customer_name.lower() in order["customer"].lower():
             results.append(order)
     return results 
-
-print(find_orders("Ben"))  # Example usage 
+customer_name = input("Enter customer name to search: ")
+print(find_orders(customer_name))  # Example usage
